@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssignMate - AI-Powered Assignment Writing</title>
+    <link rel="stylesheet" href="landing-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-robot"></i>
+                <h1>AssignMate</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#ai-tech">AI Technology</a>
+                <a href="#pricing">Pricing</a>
+                <button class="btn btn-outline" onclick="showSignInModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+            </nav>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="floating-elements">
+                <div class="floating-icon"><i class="fas fa-brain"></i></div>
+                <div class="floating-icon"><i class="fas fa-edit"></i></div>
+                <div class="floating-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="floating-icon"><i class="fas fa-magic"></i></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-sparkles"></i>
+                        <span>AI-Powered Academic Excellence</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Transform Your 
+                        <span class="gradient-text">Assignment Writing</span> 
+                        with AI Intelligence
+                    </h1>
+                    <p class="hero-description">
+                        Upload questions in any format - PDF, DOCX, images, or text. Our advanced AI generates 
+                        well-researched, plagiarism-free answers with authentic handwritten-style output. 
+                        Perfect for students at all academic levels.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-label">Assignments Generated</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Student Satisfaction</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">0%</div>
+                            <div class="stat-label">Plagiarism Rate</div>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" onclick="showSignInModal()">
+                            <i class="fas fa-rocket"></i>
+                            Get Started Free
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="scrollToDemo()">
+                            <i class="fas fa-play"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <div class="card-controls">
+                                <span class="control red"></span>
+                                <span class="control yellow"></span>
+                                <span class="control green"></span>
+                            </div>
+                            <div class="card-title">
+                                <i class="fas fa-robot"></i>
+                                AssignMate AI
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="upload-preview">
+                                <div class="file-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div class="file-info">
+                                    <div class="file-name">Assignment Questions.pdf</div>
+                                    <div class="file-status">Processing with AI...</div>
+                                </div>
+                                <div class="processing-bar">
+                                    <div class="progress"></div>
+                                </div>
+                            </div>
+                            <div class="ai-response">
+                                <div class="response-header">
+                                    <i class="fas fa-magic"></i>
+                                    <span>AI Generated Answer</span>
+                                </div>
+                                <div class="response-text">
+                                    <div class="typing-animation">
+                                        Artificial intelligence represents a transformative technology that simulates human cognitive processes...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Powerful Features</span>
+                </div>
+                <h2 class="section-title">Everything You Need for Perfect Assignments</h2>
+                <p class="section-description">
+                    Our comprehensive AI platform provides all the tools you need for academic success
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Multi-Format Upload</h3>
+                    <p>Support for PDF, DOCX, images, and text files with advanced OCR technology for text extraction from any format.</p>
+                    <div class="feature-tags">
+                        <span class="tag">PDF</span>
+                        <span class="tag">DOCX</span>
+                        <span class="tag">Images</span>
+                        <span class="tag">OCR</span>
+                    </div>
+                </div>
+                <div class="feature-card featured">
+                    <div class="feature-badge">Most Popular</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Advanced AI Engine</h3>
+                    <p>Powered by state-of-the-art language models including Llama3, Mistral, and GPT for intelligent answer generation.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Llama3</span>
+                        <span class="tag">Mistral</span>
+                        <span class="tag">GPT</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3>Handwriting Simulation</h3>
+                    <p>Generate authentic handwritten-style outputs with customizable fonts and natural writing patterns.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Custom Fonts</span>
+                        <span class="tag">Natural Style</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic Levels</h3>
+                    <p>Tailored responses for high school, undergraduate, graduate, and PhD levels with appropriate complexity.</p>
+                    <div class="feature-tags">
+                        <span class="tag">High School</span>
+                        <span class="tag">University</span>
+                        <span class="tag">PhD</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Plagiarism-Free</h3>
+                    <p>100% original content with advanced paraphrasing and citation management to ensure academic integrity.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Original</span>
+                        <span class="tag">Safe</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Export Options</h3>
+                    <p>Download completed assignments as PDF or DOCX with professional formatting and handwritten styling.</p>
+                    <div class="feature-tags">
+                        <span class="tag">PDF</span>
+                        <span class="tag">DOCX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Technology Section -->
+    <section id="ai-tech" class="ai-tech">
+        <div class="container">
+            <div class="ai-tech-content">
+                <div class="ai-tech-text">
+                    <div class="section-badge">
+                        <i class="fas fa-cogs"></i>
+                        <span>AI Technology</span>
+                    </div>
+                    <h2>Powered by Advanced AI Models</h2>
+                    <p class="lead">Our platform integrates multiple state-of-the-art AI models to deliver the most accurate and contextually relevant answers for your assignments.</p>
+                    
+                    <div class="ai-models">
+                        <div class="ai-model">
+                            <div class="model-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="model-info">
+                                <h4>Llama 3 Integration</h4>
+                                <p>Advanced reasoning and context understanding for complex academic questions</p>
+                            </div>
+                        </div>
+                        <div class="ai-model">
+                            <div class="model-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="model-info">
+                                <h4>Mistral AI</h4>
+                                <p>Specialized in academic writing with excellent language comprehension</p>
+                            </div>
+                        </div>
+                        <div class="ai-model">
+                            <div class="model-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <div class="model-info">
+                                <h4>Smart Fallback System</h4>
+                                <p>Multiple AI models ensure 99.9% uptime and consistent answer quality</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-tech-visual">
+                    <div class="tech-showcase">
+                        <div class="showcase-item">
+                            <div class="item-header">
+                                <i class="fas fa-upload"></i>
+                                <span>Question Upload</span>
+                            </div>
+                            <div class="item-content">OCR + NLP Processing</div>
+                        </div>
+                        <div class="arrow-down">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="showcase-item">
+                            <div class="item-header">
+                                <i class="fas fa-brain"></i>
+                                <span>AI Analysis</span>
+                            </div>
+                            <div class="item-content">Multi-Model Processing</div>
+                        </div>
+                        <div class="arrow-down">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="showcase-item">
+                            <div class="item-header">
+                                <i class="fas fa-pen"></i>
+                                <span>Answer Generation</span>
+                            </div>
+                            <div class="item-content">Handwritten Style Output</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal">
+        <div class="modal-overlay" onclick="hideSignInModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="hideSignInModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="auth-container">
+                <!-- Sign In Form -->
+                <div id="signin-form" class="auth-form active">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your AssignMate account</p>
+                    </div>
+                    <form onsubmit="handleSignIn(event)">
+                        <div class="form-group">
+                            <label for="signin-email">Email Address</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="signin-email" required placeholder="Enter your email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signin-password">Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signin-password" required placeholder="Enter your password">
+                                <button type="button" class="toggle-password" onclick="togglePassword('signin-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="signin-btn">
+                            <span class="btn-text">Sign In</span>
+                            <span class="btn-loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Signing in...
+                            </span>
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="showSignUpForm()">Sign up here</a></p>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div id="signup-form" class="auth-form">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>Create Account</h2>
+                        <p>Join thousands of students using AssignMate</p>
+                    </div>
+                    <form onsubmit="handleSignUp(event)">
+                        <div class="form-group">
+                            <label for="signup-email">Email Address</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="signup-email" required placeholder="Enter your email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signup-password" required placeholder="Create a password" minlength="6">
+                                <button type="button" class="toggle-password" onclick="togglePassword('signup-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signup-confirm-password" required placeholder="Confirm your password" minlength="6">
+                                <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="signup-btn">
+                            <span class="btn-text">Create Account</span>
+                            <span class="btn-loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Creating account...
+                            </span>
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="showSignInForm()">Sign in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-message">Message here</div>
+        </div>
+    </div>
+
+    <script src="landing-script.js"></script>
+</body>
+</html>

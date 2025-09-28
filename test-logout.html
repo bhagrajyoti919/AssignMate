@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Logout</title>
+    <style>
+        .signout-btn {
+            background: none; 
+            border: none; 
+            color: #e53e3e; 
+            font-weight: 500; 
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+    <h1>Testing Logout Functionality</h1>
+    
+    <!-- Test button always visible -->
+    <button id="signout-btn" class="signout-btn" onclick="logout()">
+        Sign Out (Test)
+    </button>
+
+    <div>
+        <h3>Debug Info:</h3>
+        <p>Auth Token: <span id="token-status">Checking...</span></p>
+        <button onclick="setToken()">Set Test Token</button>
+        <button onclick="checkToken()">Check Token</button>
+    </div>
+
+    <script>
+        // Simple logout function
+        function logout() {
+            console.log('Logout function called');
+            
+            // Remove authentication token
+            localStorage.removeItem('authToken');
+            
+            // Show success message
+            showToast('You have been signed out successfully.');
+            
+            // Wait then redirect
+            setTimeout(() => {
+                console.log('Redirecting...');
+                alert('Would redirect to landing page now');
+            }, 1500);
+        }
+
+        // Simple toast function
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (document.body.contains(toast)) {
+                    document.body.removeChild(toast);
+                }
+            }, 3000);
+        }
+
+        // Test functions
+        function setToken() {
+            localStorage.setItem('authToken', 'test_token_123');
+            checkToken();
+        }
+
+        function checkToken() {
+            const token = localStorage.getItem('authToken');
+            document.getElementById('token-status').textContent = token || 'No token';
+        }
+
+        // Check token on load
+        checkToken();
+    </script>
+</body>
+</html>

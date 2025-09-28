@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Test - AssignMate</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        input[type="email"], input[type="password"] {
+            width: 200px;
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AssignMate Authentication Test</h1>
+        <p>This page tests the authentication flow between frontend and backend.</p>
+
+        <!-- Backend Status -->
+        <div class="section info" id="backend-status">
+            <h3>Backend Status</h3>
+            <p>Checking backend connection...</p>
+            <pre id="backend-response"></pre>
+        </div>
+
+        <!-- Sign Up Test -->
+        <div class="section">
+            <h3>Sign Up Test</h3>
+            <input type="email" id="signup-email" placeholder="Email" value="test@example.com">
+            <input type="password" id="signup-password" placeholder="Password" value="password123">
+            <input type="password" id="signup-confirm" placeholder="Confirm Password" value="password123">
+            <button onclick="testSignup()">Test Sign Up</button>
+            <div id="signup-result"></div>
+        </div>
+
+        <!-- Sign In Test -->
+        <div class="section">
+            <h3>Sign In Test</h3>
+            <input type="email" id="signin-email" placeholder="Email" value="test@example.com">
+            <input type="password" id="signin-password" placeholder="Password" value="password123">
+            <button onclick="testSignin()">Test Sign In</button>
+            <div id="signin-result"></div>
+        </div>
+
+        <!-- Token Verification -->
+        <div class="section">
+            <h3>Token Verification</h3>
+            <button onclick="testTokenVerification()">Verify Token</button>
+            <div id="verify-result"></div>
+        </div>
+
+        <!-- Local Storage Status -->
+        <div class="section info">
+            <h3>Local Storage Status</h3>
+            <button onclick="checkLocalStorage()">Check Storage</button>
+            <div id="storage-result"></div>
+        </div>
+
+        <!-- Clear Storage -->
+        <div class="section">
+            <h3>Clear Storage</h3>
+            <button onclick="clearStorage()">Clear All Storage</button>
+            <div id="clear-result"></div>
+        </div>
+
+        <!-- Navigation Test -->
+        <div class="section">
+            <h3>Navigation Test</h3>
+            <a href="landing.html" target="_blank">Open Landing Page</a> |
+            <a href="index.html" target="_blank">Open Main App</a>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000';
+
+        // Check backend status on page load
+        window.onload = function() {
+            checkBackendStatus();
+            checkLocalStorage();
+        };
+
+        async function checkBackendStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/`);
+                const data = await response.json();
+                
+                document.getElementById('backend-status').className = 'section success';
+                document.getElementById('backend-status').querySelector('p').textContent = 'Backend is running!';
+                document.getElementById('backend-response').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('backend-status').className = 'section error';
+                document.getElementById('backend-status').querySelector('p').textContent = 'Backend connection failed!';
+                document.getElementById('backend-response').textContent = `Error: ${error.message}`;
+            }
+        }
+
+        async function testSignup() {
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm').value;
+            const resultDiv = document.getElementById('signup-result');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        confirm_password: confirmPassword
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store tokens like the frontend would
+                    localStorage.setItem('access_token', data.access_token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('first_visit', 'true');
+                    
+                    resultDiv.innerHTML = `<div class="success">
+                        <strong>Sign Up Successful!</strong><br>
+                        User ID: ${data.user.id}<br>
+                        Email: ${data.user.email}<br>
+                        Token stored in localStorage.
+                    </div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">
+                        <strong>Sign Up Failed:</strong><br>
+                        ${data.error}
+                    </div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">
+                    <strong>Network Error:</strong><br>
+                    ${error.message}
+                </div>`;
+            }
+        }
+
+        async function testSignin() {
+            const email = document.getElementById('signin-email').value;
+            const password = document.getElementById('signin-password').value;
+            const resultDiv = document.getElementById('signin-result');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store tokens like the frontend would
+                    localStorage.setItem('access_token', data.access_token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    resultDiv.innerHTML = `<div class="success">
+                        <strong>Sign In Successful!</strong><br>
+                        User ID: ${data.user.id}<br>
+                        Email: ${data.user.email}<br>
+                        Token stored in localStorage.
+                    </div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">
+                        <strong>Sign In Failed:</strong><br>
+                        ${data.error}
+                    </div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">
+                    <strong>Network Error:</strong><br>
+                    ${error.message}
+                </div>`;
+            }
+        }
+
+        async function testTokenVerification() {
+            const resultDiv = document.getElementById('verify-result');
+            const token = localStorage.getItem('access_token');
+
+            if (!token) {
+                resultDiv.innerHTML = `<div class="error">
+                    <strong>No Token Found</strong><br>
+                    Please sign in first.
+                </div>`;
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/verify`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="success">
+                        <strong>Token Verified!</strong><br>
+                        <pre>${JSON.stringify(data.user, null, 2)}</pre>
+                    </div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">
+                        <strong>Token Verification Failed:</strong><br>
+                        ${data.error}
+                    </div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">
+                    <strong>Network Error:</strong><br>
+                    ${error.message}
+                </div>`;
+            }
+        }
+
+        function checkLocalStorage() {
+            const resultDiv = document.getElementById('storage-result');
+            const token = localStorage.getItem('access_token');
+            const user = localStorage.getItem('user');
+            const firstVisit = localStorage.getItem('first_visit');
+
+            let html = '<h4>Current Storage:</h4>';
+            html += `<strong>Access Token:</strong> ${token ? 'Present' : 'Not found'}<br>`;
+            html += `<strong>User Data:</strong> ${user ? 'Present' : 'Not found'}<br>`;
+            html += `<strong>First Visit Flag:</strong> ${firstVisit || 'Not set'}<br>`;
+
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    html += `<h4>User Info:</h4>`;
+                    html += `<pre>${JSON.stringify(userData, null, 2)}</pre>`;
+                } catch (e) {
+                    html += `<div class="error">Invalid user data format</div>`;
+                }
+            }
+
+            resultDiv.innerHTML = html;
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('first_visit');
+            
+            document.getElementById('clear-result').innerHTML = `
+                <div class="success">All authentication data cleared from localStorage.</div>
+            `;
+            
+            // Refresh storage display
+            checkLocalStorage();
+        }
+    </script>
+</body>
+</html>

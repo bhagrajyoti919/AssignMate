@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssignMate - Your AI-Powered Assignment Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-pen-fancy"></i>
+                <h1>AssignMate</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button id="signout-btn" class="nav-link signout-btn" onclick="logout()" style="display: none; background: none; border: none; color: #e53e3e; font-weight: 500; cursor: pointer;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sign Out
+                </button>
+            </nav>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+    
+    <!-- Mobile Navigation Menu -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <i class="fas fa-pen-fancy"></i>
+                <span>AssignMate</span>
+            </div>
+            <button class="mobile-nav-close" id="mobile-nav-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#home" class="mobile-nav-link active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#features" class="mobile-nav-link">
+                <i class="fas fa-star"></i>
+                <span>Features</span>
+            </a>
+            <a href="#upload-section" class="mobile-nav-link">
+                <i class="fas fa-upload"></i>
+                <span>Upload</span>
+            </a>
+            <a href="#how-it-works" class="mobile-nav-link">
+                <i class="fas fa-question-circle"></i>
+                <span>How It Works</span>
+            </a>
+            <a href="#contact" class="mobile-nav-link">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+            <button id="mobile-signout-btn" class="nav-link signout-btn mobile" onclick="logout()" style="display: none;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Sign Out</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">Transform Your <span class="highlight">Assignment Writing</span> Experience</h2>
+                    <p class="hero-description">
+                        Upload your questions in any format - text, PDF, images, or DOCX files. 
+                        Get well-researched, human-sounding answers with beautiful handwritten-style output.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToUpload()">
+                            <i class="fas fa-upload"></i>
+                            Start Writing
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToFeatures()">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-card">
+                        <div class="card-header">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Assignment Generator</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="upload-demo">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Upload Questions</span>
+                            </div>
+                            <div class="process-demo">
+                                <div class="process-step active">
+                                    <i class="fas fa-search"></i>
+                                    <span>Extract Text</span>
+                                </div>
+                                <div class="process-step">
+                                    <i class="fas fa-brain"></i>
+                                    <span>Generate Answers</span>
+                                </div>
+                                <div class="process-step">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>Export PDF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-description">Everything you need for perfect assignment writing</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <h3>Multi-Format Support</h3>
+                    <p>Upload questions from PDF, DOCX, images (JPG/PNG), or plain text. Our OCR technology extracts text from any format.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Answers</h3>
+                    <p>Generate well-researched, plagiarism-free answers that sound natural and human-written, tailored to your academic level.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Editable Responses</h3>
+                    <p>Review and edit generated answers before finalizing. Make adjustments to match your style and requirements.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                    <h3>Handwritten Style</h3>
+                    <p>Export your assignments with authentic handwritten styling, complete with natural spacing and legible fonts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Plagiarism-Free</h3>
+                    <p>All content is original and paraphrased to ensure 0% plagiarism while maintaining academic integrity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Easy Export</h3>
+                    <p>Download your completed assignments as PDF or DOCX files, ready for submission with professional formatting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload-section" class="upload-section">
+        <div class="container">
+            <div class="upload-container">
+                <div class="upload-header">
+                    <h2>Upload Your Assignment Questions</h2>
+                    <p>Choose your preferred method to get started</p>
+                </div>
+
+                <!-- Method Selection -->
+                <div class="method-selection">
+                    <button class="method-btn active" data-method="text">
+                        <i class="fas fa-keyboard"></i>
+                        <span>Type Text</span>
+                    </button>
+                    <button class="method-btn" data-method="file">
+                        <i class="fas fa-file-upload"></i>
+                        <span>Upload File</span>
+                    </button>
+                </div>
+
+                <!-- Text Input Method -->
+                <div class="input-method active" id="text-method">
+                    <div class="text-input-container">
+                        <textarea 
+                            id="text-input" 
+                            placeholder="Paste your assignment questions here...&#10;&#10;Example:&#10;1. What is artificial intelligence?&#10;2. Explain the benefits of machine learning&#10;3. Compare supervised and unsupervised learning"
+                            rows="8"
+                        ></textarea>
+                        <div class="input-footer">
+                            <div class="academic-level">
+                                <label for="academic-level">Academic Level:</label>
+                                <select id="academic-level">
+                                    <option value="high-school">High School</option>
+                                    <option value="undergraduate" selected>Undergraduate</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="phd">PhD</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="showHandwritingModeModal()">
+                                <i class="fas fa-magic"></i>
+                                Generate Answers
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Upload Method -->
+                <div class="input-method" id="file-method">
+                    <div class="file-upload-container">
+                        <div class="drop-zone" id="drop-zone">
+                            <div class="drop-zone-content">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h3>Drag & Drop Your File Here</h3>
+                                <p>or click to browse</p>
+                                <div class="supported-formats">
+                                    <span>Supported: PDF, DOCX, JPG, PNG, TXT</span>
+                                </div>
+                            </div>
+                            <input type="file" id="file-input" accept=".pdf,.docx,.jpg,.jpeg,.png,.txt" hidden>
+                        </div>
+                        <div class="upload-footer">
+                            <div class="academic-level">
+                                <label for="academic-level-file">Academic Level:</label>
+                                <select id="academic-level-file">
+                                    <option value="high-school">High School</option>
+                                    <option value="undergraduate" selected>Undergraduate</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="phd">PhD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results-section" class="results-section" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h2>Generated Assignment</h2>
+                <div class="results-actions">
+                    <button class="btn btn-secondary" onclick="editMode()">
+                        <i class="fas fa-edit"></i>
+                        Edit Answers
+                    </button>
+                    <button class="btn btn-primary" onclick="showHandwritingModeModal()">
+                        <i class="fas fa-sync-alt"></i>
+                        Regenerate Answers
+                    </button>
+                    <button class="btn btn-success" onclick="generatePDF()">
+                        <i class="fas fa-file-pdf"></i>
+                        Download PDF
+                    </button>
+                    <button class="btn btn-primary" onclick="startNew()">
+                        <i class="fas fa-plus"></i>
+                        New Assignment
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Rich Text Editor Toolbar -->
+            <div class="editor-toolbar" id="editor-toolbar" style="display: none;">
+                <div class="toolbar-group">
+                    <label>Font:</label>
+                    <select id="font-family">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                    </select>
+                </div>
+                
+                <div class="toolbar-group">
+                    <label>Size:</label>
+                    <select id="font-size">
+                        <option value="10px">10px</option>
+                        <option value="12px">12px</option>
+                        <option value="14px" selected>14px</option>
+                        <option value="16px">16px</option>
+                        <option value="18px">18px</option>
+                        <option value="20px">20px</option>
+                        <option value="24px">24px</option>
+                        <option value="28px">28px</option>
+                        <option value="32px">32px</option>
+                    </select>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('bold')" title="Bold">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('italic')" title="Italic">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('underline')" title="Underline">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('justifyLeft')" title="Align Left">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('justifyCenter')" title="Align Center">
+                        <i class="fas fa-align-center"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('justifyRight')" title="Align Right">
+                        <i class="fas fa-align-right"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('justifyFull')" title="Justify">
+                        <i class="fas fa-align-justify"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <label>Text Color:</label>
+                    <input type="color" id="text-color" value="#000000" title="Text Color">
+                </div>
+                
+                <div class="toolbar-group">
+                    <label>Background:</label>
+                    <input type="color" id="bg-color" value="#ffffff" title="Background Color">
+                </div>
+                
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('insertUnorderedList')" title="Bullet List">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('insertOrderedList')" title="Numbered List">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('undo')" title="Undo">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" onclick="applyFormat('redo')" title="Redo">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" onclick="clearFormatting()" title="Clear Formatting">
+                        <i class="fas fa-remove-format"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="qa-container" id="qa-container">
+                <!-- Q&A pairs will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Modal -->
+    <div class="modal" id="loading-modal">
+        <div class="modal-content">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <h3>Processing Your Assignment</h3>
+            <p id="loading-text">Extracting text from your file...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Assignment Generated Successfully!</h3>
+            <p>Your assignment has been processed and is ready for download.</p>
+            <button class="btn btn-primary" onclick="closeModal('success-modal')">
+                <i class="fas fa-check"></i>
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="error-modal">
+        <div class="modal-content">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Error Processing Assignment</h3>
+            <p id="error-text">An error occurred while processing your request.</p>
+            <button class="btn btn-primary" onclick="closeModal('error-modal')">
+                <i class="fas fa-times"></i>
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Handwriting Mode Modal -->
+    <div id="handwriting-mode-modal" class="modal">
+        <div class="modal-content">
+            <h2>Choose Answer Format</h2>
+            <p>Select how you want your answers to be formatted:</p>
+            <div class="mode-options">
+                <button id="normal-text-btn" class="btn btn-secondary mode-option">
+                    <i class="fas fa-font"></i>
+                    <span>Normal Text</span>
+                    <small>Standard digital text format</small>
+                </button>
+                <button id="humanize-text-btn" class="btn btn-primary mode-option">
+                    <i class="fas fa-pen-fancy"></i>
+                    <span>Humanize Text</span>
+                    <small>Generate in your handwriting style</small>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Handwriting Scan Modal -->
+    <div id="handwriting-scan-modal" class="modal">
+        <div class="modal-content handwriting-scan-content">
+            <h2>Scan Your Handwriting</h2>
+            <p>Choose how to capture your handwriting sample:</p>
+            
+            <div class="scan-options">
+                <button id="live-scan-btn" class="btn btn-primary scan-option">
+                    <i class="fas fa-camera"></i>
+                    <span>Live Camera Scan</span>
+                    <small>Write on paper and scan with camera</small>
+                </button>
+                <button id="upload-scan-btn" class="btn btn-secondary scan-option">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Photo</span>
+                    <small>Upload existing handwriting photo</small>
+                </button>
+            </div>
+
+            <!-- Camera Interface -->
+            <div id="camera-interface" class="camera-interface" style="display: none;">
+                <div class="camera-container">
+                    <video id="camera-video" autoplay playsinline></video>
+                    <canvas id="camera-canvas" style="display: none;"></canvas>
+                    <div class="scan-overlay">
+                        <div class="scan-frame">
+                            <div class="corner top-left"></div>
+                            <div class="corner top-right"></div>
+                            <div class="corner bottom-left"></div>
+                            <div class="corner bottom-right"></div>
+                        </div>
+                        <p class="scan-instruction">Write a sample text on paper and position it within the frame</p>
+                    </div>
+                </div>
+                <div class="camera-controls">
+                    <button id="capture-btn" class="btn btn-primary">
+                        <i class="fas fa-camera"></i>
+                        Capture Handwriting
+                    </button>
+                    <button id="cancel-scan-btn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Interface -->
+            <div id="upload-interface" class="upload-interface" style="display: none;">
+                <div class="upload-drop-zone" id="handwriting-drop-zone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Handwriting Sample</h3>
+                    <p>Drag and drop or click to select a photo of your handwriting</p>
+                    <input type="file" id="handwriting-file-input" accept="image/*" style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('handwriting-file-input').click()">
+                        Choose File
+                    </button>
+                </div>
+                <div class="upload-preview" id="upload-preview" style="display: none;">
+                    <img id="preview-image" src="" alt="Handwriting preview">
+                    <div class="preview-controls">
+                        <button id="process-upload-btn" class="btn btn-primary">
+                            <i class="fas fa-cogs"></i>
+                            Process Handwriting
+                        </button>
+                        <button id="cancel-upload-btn" class="btn btn-secondary">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processing Interface -->
+            <div id="processing-interface" class="processing-interface" style="display: none;">
+                <div class="processing-spinner">
+                    <div class="spinner"></div>
+                </div>
+                <h3>Processing Your Handwriting</h3>
+                <p id="processing-status">Analyzing handwriting patterns...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-description">Simple steps to perfect assignments</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Upload or Type</h3>
+                        <p>Add your assignment questions by typing them directly or uploading files in any format (PDF, DOCX, images).</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>AI Processing</h3>
+                        <p>Our advanced AI analyzes your questions and generates well-researched, original answers tailored to your academic level.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Review & Edit</h3>
+                        <p>Review the generated answers, make any necessary edits, and customize them to match your writing style.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Download</h3>
+                        <p>Export your completed assignment as a handwritten-style PDF or DOCX file, ready for submission.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-pen-fancy"></i>
+                        <h3>AssignMate</h3>
+                    </div>
+                    <p>Your AI-powered assignment companion for academic success.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#pricing">Pricing</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#help">Help Center</a>
+                        <a href="#contact">Contact Us</a>
+                        <a href="#faq">FAQ</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="#privacy">Privacy Policy</a>
+                        <a href="#terms">Terms of Service</a>
+                        <a href="#academic">Academic Integrity</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AssignMate. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

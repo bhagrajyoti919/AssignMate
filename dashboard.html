@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssignMate - Dashboard</title>
+    <link rel="stylesheet" href="landing-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .dashboard {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding-top: 80px;
+        }
+        
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .dashboard-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+        
+        .dashboard-subtitle {
+            color: var(--gray-600);
+            font-size: 18px;
+        }
+        
+        .coming-soon {
+            background: white;
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 40px;
+        }
+        
+        .coming-soon-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 48px;
+            color: white;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <a href="landing.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Landing
+        </a>
+        
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Welcome to AssignMate!</h1>
+                <p class="dashboard-subtitle">Your AI-powered assignment companion is ready to help</p>
+            </div>
+            
+            <div class="coming-soon">
+                <div class="coming-soon-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h2>Dashboard Coming Soon!</h2>
+                <p style="margin: 20px 0; color: var(--gray-600); font-size: 18px;">
+                    We're working hard to bring you an amazing dashboard experience with:
+                </p>
+                
+                <div style="text-align: left; max-width: 500px; margin: 40px auto;">
+                    <div style="margin: 15px 0; display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-upload" style="color: var(--primary-color); width: 20px;"></i>
+                        <span>File upload and processing interface</span>
+                    </div>
+                    <div style="margin: 15px 0; display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-robot" style="color: var(--primary-color); width: 20px;"></i>
+                        <span>AI answer generation controls</span>
+                    </div>
+                    <div style="margin: 15px 0; display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-download" style="color: var(--primary-color); width: 20px;"></i>
+                        <span>PDF export with handwriting styles</span>
+                    </div>
+                    <div style="margin: 15px 0; display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-history" style="color: var(--primary-color); width: 20px;"></i>
+                        <span>Assignment history and management</span>
+                    </div>
+                    <div style="margin: 15px 0; display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-font" style="color: var(--primary-color); width: 20px;"></i>
+                        <span>Custom handwriting font creation</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <button class="btn btn-primary btn-large" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i>
+                        Return to Landing Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is authenticated
+        const authToken = localStorage.getItem('auth_token');
+        if (!authToken) {
+            // Redirect to landing page if not authenticated
+            window.location.href = 'landing.html';
+        }
+
+        function goBack() {
+            window.location.href = 'landing.html';
+        }
+
+        // Show success message if just signed up/in
+        if (document.referrer.includes('landing.html') || localStorage.getItem('just_authenticated')) {
+            localStorage.removeItem('just_authenticated');
+            
+            // Create and show a welcome toast
+            const welcomeToast = document.createElement('div');
+            welcomeToast.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: white;
+                padding: 20px 30px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                border-left: 4px solid #48bb78;
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            welcomeToast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; color: #2d3748;">
+                    <i class="fas fa-check-circle" style="color: #48bb78; font-size: 20px;"></i>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">Authentication Successful!</div>
+                        <div style="font-size: 14px; opacity: 0.8;">Welcome to AssignMate Dashboard</div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(welcomeToast);
+            
+            setTimeout(() => {
+                welcomeToast.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                welcomeToast.style.transform = 'translateX(100%)';
+                setTimeout(() => document.body.removeChild(welcomeToast), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
